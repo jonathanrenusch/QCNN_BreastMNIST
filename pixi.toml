@@ -1,0 +1,73 @@
+[project]
+name = "qcnn-breastmnist"
+version = "1.0.0"
+description = "Quantum Convolutional Neural Networks for Medical Image Classification - Geneva Hackathon 2025"
+authors = ["Geneva 2025 QML Hackathon - Team 1"]
+channels = ["conda-forge"]
+platforms = ["linux-64"]
+
+[tasks]
+# Training tasks
+train-qcnn-amplitude = "python scripts/train_qcnn.py --encoding amplitude --resolution 28 --epochs 100 --gpu 0"
+train-qcnn-qpie = "python scripts/train_qcnn.py --encoding qpie --resolution 28 --epochs 100 --gpu 0"
+train-qcnn-angle = "python scripts/train_qcnn.py --encoding angle --resolution 28 --epochs 100 --gpu 0"
+train-classical = "python scripts/train_classical_baseline.py --resolutions 28 --gpu 0"
+train-all-encodings = "python scripts/train_qcnn_multiencoding.py --encodings amplitude qpie angle --resolutions 28 --gpus 0"
+
+# Visualization
+visualize = "python scripts/visualize_encodings.py"
+
+# Jupyter lab for exploration
+lab = "jupyter lab --ip=0.0.0.0 --no-browser --allow-root"
+
+[dependencies]
+python = "3.10.*"
+numpy = ">=1.24.0,<2"
+matplotlib = ">=3.10.0"
+scipy = ">=1.15.0"
+pandas = ">=2.3.0"
+scikit-learn = ">=1.7.0"
+scikit-image = ">=0.25.0"
+seaborn = ">=0.13.0"
+pillow = ">=11.0.0"
+tqdm = ">=4.67.0"
+
+# Quantum computing (some from PyPI)
+# qiskit and related packages via PyPI
+
+# Jupyter ecosystem
+jupyter = ">=1.1.0"
+jupyterlab = ">=4.4.0"
+ipykernel = ">=6.30.0"
+ipywidgets = ">=8.1.0"
+notebook = ">=7.4.0"
+
+# Deep learning (for baseline comparison)
+pytorch = "*"
+torchvision = "*"
+
+# Utilities
+requests = ">=2.32.0"
+fire = ">=0.7.0"
+pyyaml = ">=6.0.0"
+networkx = ">=3.4.0"
+imageio = ">=2.37.0"
+
+# Additional scientific computing
+sympy = ">=1.14.0"
+autograd = ">=1.8.0"
+qiskit = ">=2.2.1,<3"
+comet-ml = ">=3.53.2,<4"
+
+[pypi-dependencies]
+# Quantum packages from PyPI
+qiskit = ">=2.1.0"
+qiskit-aer = ">=0.17.0"
+qiskit-ibm-runtime = ">=0.41.0"
+qiskit-ibm-provider = ">=0.10.0"
+pennylane = ">=0.42.0"
+pennylane-lightning = ">=0.42.0"
+# Medical dataset
+medmnist = ">=3.0.0"
+# Other packages
+diastatic-malt = ">=2.15.0"

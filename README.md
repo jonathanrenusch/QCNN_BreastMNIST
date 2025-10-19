@@ -591,7 +591,132 @@ where w₀ = 0.43, w₁ = 1.0 (for 70/30 imbalance)
 
 ---
 
-## 📚 Citation
+## � Reproducibility
+
+**Reproducing our exact training environment is very easy!** We used [Pixi](https://pixi.sh/) for dependency management, which ensures perfect reproducibility across different systems.
+
+### What is Pixi?
+
+Pixi is a modern package manager that creates isolated, reproducible environments with both Conda and PyPI packages. It's faster than traditional conda and guarantees everyone gets the exact same dependencies.
+
+### Quick Setup (Recommended)
+
+**Step 1: Install Pixi** (one-time setup)
+```bash
+curl -fsSL https://pixi.sh/install.sh | bash
+# Or on macOS: brew install pixi
+```
+
+**Step 2: Clone and Run**
+```bash
+git clone https://github.com/yourusername/QCNN_BreastMNIST.git
+cd QCNN_BreastMNIST
+pixi install  # Automatically installs ALL dependencies
+pixi shell    # Activate the environment
+```
+
+**That's it!** 🎉 You now have the exact same environment we used for training.
+
+### Run Training with Pixi
+
+```bash
+# Activate environment
+pixi shell
+
+# Train QCNN
+python scripts/train_qcnn.py --encoding amplitude --resolution 28 --gpu 0
+
+# Train classical baseline
+python scripts/train_classical_baseline.py --resolutions 28 --gpu 0
+
+# Visualize encodings
+python scripts/visualize_encodings.py
+```
+
+### Environment Details
+
+Our `pixi.toml` includes:
+- **Python:** 3.10
+- **Quantum:** Qiskit 2.1+, Qiskit-Aer 0.17+ (GPU support)
+- **Deep Learning:** PyTorch, TorchVision (for classical baseline)
+- **Scientific:** NumPy, SciPy, Scikit-learn, Scikit-image
+- **Visualization:** Matplotlib, Seaborn
+- **Utilities:** tqdm, pandas, Jupyter (for exploration)
+- **Tracking:** CometML (optional experiment tracking)
+
+### Hardware Used in Training
+
+- **GPUs:** 2× NVIDIA L40S (48GB VRAM each)
+- **CPU:** 80-core Intel Xeon
+- **OS:** AlmaLinux 9.6
+- **CUDA:** 12.x with GPU-accelerated Qiskit Aer
+- **Training Time:** ~4 hours per encoding (30 epochs, 8192 shots)
+
+### Exact Training Configuration
+
+All hyperparameters are documented in the scripts themselves:
+
+**QCNN Training (`train_qcnn.py`):**
+```python
+BATCH_SIZE = 16
+LEARNING_RATE = 0.01
+SHOTS = 8192
+NUM_EPOCHS = 100
+GRADIENT_CLIPPING = 1.0 (norm), 2.0 (value)
+CLASS_WEIGHTS = [0.43, 1.0]  # For 70/30 imbalance
+```
+
+**Multi-Encoding Benchmark (`train_qcnn_multiencoding.py`):**
+```python
+BATCH_SIZE = 4              # Smaller for faster benchmarking
+SHOTS = 1024                # Reduced for speed
+TRAINING_SAMPLES = 20       # Balanced subset
+```
+
+**Classical Baseline (`train_classical_baseline.py`):**
+```python
+BATCH_SIZE = 32
+LEARNING_RATE = 0.001
+OPTIMIZER = Adam
+SCHEDULER = ReduceLROnPlateau
+```
+
+### Alternative: Manual Installation
+
+If you prefer not to use Pixi:
+
+```bash
+# Create virtual environment
+python3.10 -m venv venv
+source venv/bin/activate
+
+# Install dependencies
+pip install -r requirements.txt
+
+# For GPU support, ensure CUDA 11.8+ is installed
+# and set CUDA_VISIBLE_DEVICES=0 before training
+```
+
+### Reproducing Results
+
+To reproduce our exact results:
+
+1. **Use the same dataset:** BreastMNIST from MedMNIST (automatically downloaded)
+2. **Use the same random seeds:** Set in scripts (default: 42)
+3. **Use GPU acceleration:** Qiskit Aer with GPU backend
+4. **Train for 30 epochs minimum:** Convergence typically occurs around epoch 20-25
+
+**Expected training time on NVIDIA L40S:**
+- Amplitude encoding: ~4 hours (30 epochs)
+- QPIE encoding: ~4 hours
+- Angle encoding: ~4 hours
+- Classical CNN: ~30 minutes
+
+**Note:** Results may vary slightly due to quantum shot noise (stochastic sampling), but overall trends and relative performance should be consistent.
+
+---
+
+## �📚 Citation
 
 If you use this code in your research, please cite:
 
